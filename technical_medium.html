@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Landscape Dashboard · Technical Architecture (Medium)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', system-ui, sans-serif; background: #f8fafc; color: #1e293b; }
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 60%, #2563eb 100%);
+      color: white; padding: 48px 40px; text-align: center;
+    }
+    header h1 { font-size: 2.2rem; font-weight: 800; letter-spacing: -0.5px; }
+    header p  { margin-top: 8px; color: #bfdbfe; font-size: 1.05rem; }
+    .badge { display:inline-block; background:#6366f1; color:white;
+              font-size:0.75rem; font-weight:700; padding:3px 10px;
+              border-radius:999px; margin-bottom:16px; letter-spacing:.05em; text-transform:uppercase; }
+    main { max-width: 900px; margin: 0 auto; padding: 40px 24px; }
+    .intro { background: white; border-radius: 12px; padding: 28px 32px;
+              border: 1px solid #e2e8f0; margin-bottom: 40px;
+              box-shadow: 0 1px 4px rgba(0,0,0,.06); }
+    .intro h2 { font-size: 1.25rem; font-weight: 700; color: #1e3a8a; margin-bottom: 10px; }
+    .intro p  { color: #475569; line-height: 1.7; margin-bottom: 10px; }
+    .intro a  { color: #4f46e5; text-decoration: underline; }
+    .section-block { margin-bottom: 48px; }
+    .section-header {
+      display: flex; align-items: flex-start; gap: 14px;
+      padding: 16px 20px; background: white;
+      border: 1px solid #e2e8f0; border-bottom: none;
+      border-radius: 12px 12px 0 0;
+      border-left: 4px solid #4f46e5;
+    }
+    .sec-num {
+      background: #eef2ff; color: #4f46e5;
+      font-size: 0.85rem; font-weight: 800;
+      border-radius: 999px; min-width: 28px; height: 28px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .sec-title { font-size: 1.1rem; font-weight: 700; color: #1e3a8a; }
+    .sec-sub   { font-size: 0.82rem; color: #64748b; margin-top: 2px; }
+    .section-img {
+      border: 1px solid #e2e8f0; border-radius: 0 0 12px 12px;
+      overflow: hidden; background: white;
+    }
+    .section-img img { width: 100%; display: block; }
+    footer { text-align: center; padding: 32px; color: #94a3b8; font-size: 0.8rem; border-top: 1px solid #e2e8f0; margin-top: 20px; }
+    footer a { color: #6366f1; }
+  </style>
+</head>
+<body>
+
+<header>
+  <span class="badge">Technical Reference</span>
+  <h1>AI Landscape Dashboard</h1>
+  <p>How an automated dual-model pipeline keeps 22 AI ecosystem sections current — schema enforcement, eval harness, grounding checks, and failure alerting</p>
+</header>
+
+<main>
+  <div class="intro">
+    <h2>Why this document exists</h2>
+    <p>Someone asked me how the <a href="https://nosnow111.github.io/ai-landscape/" target="_blank">AI Landscape Dashboard</a> actually works — not just what it shows, but how 22 sections of structured AI ecosystem intelligence get generated, validated, and published automatically every month. That question turned into this writeup.</p>
+    <p>The dashboard itself is a free static site on GitHub Pages. It tracks models, tools, pricing, trends, and news across the AI ecosystem — ranked by real-world adoption, refreshed by an automated pipeline, with no manual editing required. If you haven't seen it, start there: <a href="https://nosnow111.github.io/ai-landscape/" target="_blank">nosnow111.github.io/ai-landscape</a>.</p>
+    <h2 style="margin-top:16px;">What this document covers</h2>
+    <p>The 14 sections below are the technical architecture behind that dashboard. Claude Opus 4.8 is the primary generator; GPT-4o cross-checks every ranked section. Web research (Firecrawl → Tavily → Serper) grounds every generation call in live data. Pydantic v2 schema enforcement, an eval harness, a semantic diff gate, and structured observability bring the pipeline to near-production quality. GitHub Actions runs on a monthly + daily schedule and commits the result to GitHub Pages — with email alerting on failure.</p>
+  </div>
+
+
+  <!-- ── Section 1: System Overview ── -->
+  <div class="section-block">
+    <div class="section-header">
+      <span class="sec-num">1</span>
+      <div>
+        <h2 class="sec-title">System Overview</h2>
+        <p class="sec-sub">What this system is and what problem it solves</p>
+      </div>
+    </div>
+    <div class="section-img">
+      <img src="medium_images/section_01_overview.png" alt="System Overview" />
+    </div>
+  </div>
+  <!-- ── Section 2: Pipeline Architecture — 4-Stage Orchestration ── -->
+  <div class="section-block">
+    <div class="section-header">
+      <span class="sec-num">2</span>
+      <div>
+        <h2 class="sec-title">Pipeline Architecture — 4-Stage Orchestration</h2>
+        <p class="sec-sub">Checkpoint-based resumability, parallelism, partial runs</p>
+      </div>
+    </div>
+    <div class="section-img">
+      <img src="medium_images/section_02_pipeline.png" alt="Pipeline Architecture — 4-Stage Orchestration" />
+    </div>
+  </div>
+  <!-- ── Section 3: Agent Architecture ── -->
+  <div class="section-block">
+    <div class="section-header">
+      <span class="sec-num">3</span>
+      <div>
+        <h2 class="sec-title">Agent Architecture</h2>
+        <p class="sec-sub">Six specialized agents with distinct roles</p>
+      </div>
+    </div>
+    <div class="section-img">
+      <img src="medium_images/section_03_agents.png" alt="Agent Architecture" />
+    </div>
+  </div>
+  <!-- ── Section 4: Spec-Driven Content Generation ── -->
+  <div class="section-block">
+    <div class="section-header">
+      <span class="sec-num">4</span>
+      <div>
+        <h2 class="sec-title">Spec-Driven Content Generation</h2>
+        <p class="sec-sub">Section prompt specs as typed contracts</p>
+      </div>
+    </div>
+    <div class="section-img">
+      <img src="medium_images/section_04_spec.png" alt="Spec-Driven Content Generation" />
+    </div>
+  </div>
+  <!-- ── Section 5: Web-Search Grounding ── -->
+  <div class="section-block">
+    <div class="section-header">
+      <span class="sec-num">5</span>
+      <div>
+        <h2 class="sec-title">Web-Search Grounding</h2>
+        <p class="sec-sub">Retrieval-augmented prompting — web search + context injection before every generation run</p>
+      </div>
+    </div>
+    <div class="section-img">
+      <img src="medium_images/section_05_rag.png" alt="Web-Search Grounding" />
+    </div>
+  </div>
+  <!-- ── Section 6: Dual-Model Cross-Validation ── -->
+  <div class="section-block">
+    <div class="section-header">
+      <span class="sec-num">6</span>
+      <div>
+        <h2 class="sec-title">Dual-Model Cross-Validation</h2>
+        <p class="sec-sub">Opus primary + GPT-4o critic with consensus scoring</p>
+      </div>
+    </div>
+    <div class="section-img">
+      <img src="medium_images/section_06_crossval.png" alt="Multi-Agent Cross-Validation Pattern" />
+    </div>
+  </div>
+  <!-- ── Section 7: Fallback Chain Architecture ── -->
+  <div class="section-block">
+    <div class="section-header">
+      <span class="sec-num">7</span>
+      <div>
+        <h2 class="sec-title">Fallback Chain Architecture</h2>
+        <p class="sec-sub">Two independent degradation chains</p>
+      </div>
+    </div>
+    <div class="section-img">
+      <img src="medium_images/section_07_fallback.png" alt="Fallback Chain Architecture" />
+    </div>
+  </div>
+  <!-- ── Section 8: Parallel Execution &amp; Coordination ── -->
+  <div class="section-block">
+    <div class="section-header">
+      <span class="sec-num">8</span>
+      <div>
+        <h2 class="sec-title">Parallel Execution &amp; Coordination</h2>
+        <p class="sec-sub">Nested concurrency — 2–3× faster than sequential (rate-limit-bound in practice)</p>
+      </div>
+    </div>
+    <div class="section-img">
+      <img src="medium_images/section_08_parallel.png" alt="Parallel Execution &amp; Coordination" />
+    </div>
+  </div>
+  <!-- ── Section 9: Reliability Patterns ── -->
+  <div class="section-block">
+    <div class="section-header">
+      <span class="sec-num">9</span>
+      <div>
+        <h2 class="sec-title">Reliability Patterns</h2>
+        <p class="sec-sub">Defense-in-depth: pipeline never hard-fails</p>
+      </div>
+    </div>
+    <div class="section-img">
+      <img src="medium_images/section_09_reliability.png" alt="Reliability Patterns" />
+    </div>
+  </div>
+  <!-- ── Section 10: Refresh Schedule &amp; Cost Model ── -->
+  <div class="section-block">
+    <div class="section-header">
+      <span class="sec-num">10</span>
+      <div>
+        <h2 class="sec-title">Refresh Schedule &amp; Cost Model</h2>
+        <p class="sec-sub">Split-cadence strategy: daily news, monthly ranked</p>
+      </div>
+    </div>
+    <div class="section-img">
+      <img src="medium_images/section_10_schedule.png" alt="Refresh Schedule &amp; Cost Model" />
+    </div>
+  </div>
+  <!-- ── Section 11: Deployment Architecture ── -->
+  <div class="section-block">
+    <div class="section-header">
+      <span class="sec-num">11</span>
+      <div>
+        <h2 class="sec-title">Deployment Architecture</h2>
+        <p class="sec-sub">Static hosting with automated publishing and email failure alerting</p>
+      </div>
+    </div>
+    <div class="section-img">
+      <img src="medium_images/section_11_deployment.png" alt="Deployment Architecture" />
+    </div>
+  </div>
+  <!-- ── Section 12: Design Methodology &amp; Lessons Learned ── -->
+  <div class="section-block">
+    <div class="section-header">
+      <span class="sec-num">12</span>
+      <div>
+        <h2 class="sec-title">Design Methodology &amp; Lessons Learned</h2>
+        <p class="sec-sub">Spec-driven design, test via pipeline, ship daily</p>
+      </div>
+    </div>
+    <div class="section-img">
+      <img src="medium_images/section_12_methodology.png" alt="Design Methodology &amp; Lessons Learned" />
+    </div>
+  </div>
+  <!-- ── Section 13: CLAUDE.md — Project Context File ── -->
+  <div class="section-block">
+    <div class="section-header">
+      <span class="sec-num">13</span>
+      <div>
+        <h2 class="sec-title">CLAUDE.md — Project Context File</h2>
+        <p class="sec-sub">The project-level instruction file Claude Code reads</p>
+      </div>
+    </div>
+    <div class="section-img">
+      <img src="medium_images/section_13_claudemd.png" alt="CLAUDE.md — Project Context File" />
+    </div>
+  </div>
+  <!-- ── Section 14: Production Readiness Roadmap ── -->
+  <div class="section-block">
+    <div class="section-header">
+      <span class="sec-num">14</span>
+      <div>
+        <h2 class="sec-title">Production Readiness Roadmap</h2>
+        <p class="sec-sub">Known gaps between current state and a fully production-grade system (reviewed by DeepSeek V3)</p>
+      </div>
+    </div>
+    <div class="section-img">
+      <img src="medium_images/section_14_roadmap.png" alt="Production Readiness Roadmap" />
+    </div>
+  </div>
+</main>
+
+<footer>
+  <p>AI Landscape Dashboard · <a href="https://nosnow111.github.io/ai-landscape/">Live site</a> · <a href="https://nosnow111.github.io/ai-landscape/technical.html">Full interactive version</a></p>
+</footer>
+
+</body>
+</html>
