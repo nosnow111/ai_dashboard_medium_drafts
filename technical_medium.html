@@ -63,7 +63,7 @@
     <p>Someone asked me how the <a href="https://nosnow111.github.io/ai-landscape/" target="_blank">AI Landscape Dashboard</a> actually works — not just what it shows, but how 22 sections of structured AI ecosystem intelligence get generated, validated, and published automatically every month. That question turned into this writeup.</p>
     <p>The dashboard itself is a free static site on GitHub Pages. It tracks models, tools, pricing, trends, and news across the AI ecosystem — ranked by real-world adoption, refreshed by an automated pipeline, with no manual editing required. If you haven't seen it, start there: <a href="https://nosnow111.github.io/ai-landscape/" target="_blank">nosnow111.github.io/ai-landscape</a>.</p>
     <h2 style="margin-top:16px;">What this document covers</h2>
-    <p>The 14 sections below are the technical architecture behind that dashboard. Claude Opus 4.8 is the primary generator; GPT-4o cross-checks every ranked section. Web research (Firecrawl → Tavily → Serper) grounds every generation call in live data. Pydantic v2 schema enforcement, an eval harness, a semantic diff gate, and structured observability bring the pipeline to near-production quality. GitHub Actions runs on a monthly + daily schedule and commits the result to GitHub Pages — with email alerting on failure.</p>
+    <p>The 15 sections below are the technical architecture behind that dashboard. Claude Opus 4.8 is the primary generator; GPT-4o cross-checks every ranked section. Web research (Firecrawl → Tavily → Serper) grounds every generation call in live data. Pydantic v2 schema enforcement, an eval harness, a semantic diff gate, and structured observability bring the pipeline to near-production quality. GitHub Actions runs on a monthly + daily schedule and commits the result to GitHub Pages — with email alerting on failure.</p>
   </div>
 
 
@@ -247,6 +247,19 @@
     </div>
     <div class="section-img">
       <img src="medium_images/section_14_roadmap.png" alt="Production Readiness Roadmap" />
+    </div>
+  </div>
+
+  <div class="section-block">
+    <div class="section-header">
+      <span class="sec-num">15</span>
+      <div>
+        <h2 class="sec-title">API Key Rotation</h2>
+        <p class="sec-sub">Three-tier automation: OpenAI fully automated via Admin API, Anthropic semi-automated, others manual</p>
+      </div>
+    </div>
+    <div class="section-img">
+      <img src="medium_images/section_15_key-rotation.png" alt="API Key Rotation" />
     </div>
   </div>
 </main>

@@ -59,11 +59,12 @@ git push
 | `methodology` | Design Methodology & Lessons Learned |
 | `claudemd` | CLAUDE.md — Project Context File |
 | `roadmap` | Production Readiness Roadmap |
+| `key-rotation` | API Key Rotation |
 
 ## Version tracking
 When bumping the dashboard version (e.g. v1.3.0), update:
 - The `<span class="badge">` text in `technical_medium.html` header (currently shows the article version label)
-- The intro paragraph in `technical_medium.html` if the section count changes (currently "14 sections below")
+- The intro paragraph in `technical_medium.html` if the section count changes (currently "15 sections below")
 
 ## Key decisions
 - **No auto-generation** — `technical_medium.html` is intentionally hand-maintained so Medium article text can be edited independently of the live site
