@@ -56,10 +56,20 @@ git push
 | `reliability` | Reliability Patterns |
 | `schedule` | Refresh Schedule & Cost Model |
 | `deployment` | Deployment Architecture |
-| `methodology` | Design Methodology & Lessons Learned |
-| `claudemd` | CLAUDE.md — Project Context File |
+| `methodology` | Design Methodology (all 4 sub-sections) |
+| `methodology-spec` | 12-1 Spec-Driven Design |
+| `methodology-research` | 12-2 Research-First vs Iterative Generation |
+| `methodology-different` | 12-3 What We'd Do Differently |
+| `methodology-principles` | 12-4 Design Principles Summary |
+| `claudemd` | CLAUDE.md (both sub-sections) |
+| `claudemd-overview` | 13-1 Overview & Section Skeleton |
+| `claudemd-practices` | 13-2 Best Practices |
 | `roadmap` | Production Readiness Roadmap |
-| `key-rotation` | API Key Rotation |
+| `key-rotation` | API Key Rotation (all 4 sub-sections) |
+| `key-rotation-tiers` | 15-1 Strategy Overview |
+| `key-rotation-openai` | 15-2 OpenAI Automated Flow |
+| `key-rotation-anthropic` | 15-3 Anthropic Semi-Automated Flow |
+| `key-rotation-safety` | 15-4 Safety Notes & Commands |
 
 ## Version tracking
 When bumping the dashboard version (e.g. v1.3.0), update:
